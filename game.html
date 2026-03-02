@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 Laser Defender — Ultra</title>
+
+    <!-- ════════════════════════════════════════════════
+     LIBRARIES
+     ════════════════════════════════════════════════ -->
+    <!-- GSAP (GreenSock Animation Platform) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- ════════════════════════════════════════════════
+     GOOGLE FONTS  (Orbitron · Rajdhani · Share Tech Mono · Bungee · Exo 2)
+     ════════════════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@400;600;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ─────────────────────────────────────────────────────────────
+   RESET & VARS
+───────────────────────────────────────────────────────────────*/
+        :root {
+            --cyan: #00f0ff;
+            --purple: #a855f7;
+            --pink: #f059ff;
+            --green: #39ff14;
+            --red: #ff003c;
+            --gold: #ffd700;
+            --bg: #03010a;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            font-family: 'Exo 2', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            padding-bottom: 30px;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   PARTICLES BG
+───────────────────────────────────────────────────────────────*/
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   HEADER / TITLE
+───────────────────────────────────────────────────────────────*/
+        header {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin: 22px 0 18px;
+        }
+
+        .game-title {
+            font-family: 'Bungee', cursive;
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 45%, var(--pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 18px #a855f7cc);
+            animation: titlePulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titlePulse {
+            from {
+                filter: drop-shadow(0 0 10px #a855f799);
+            }
+
+            to {
+                filter: drop-shadow(0 0 28px #f059ffcc);
+            }
+        }
+
+        .subtitle {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            color: #7c3aedaa;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   MAIN LAYOUT
+───────────────────────────────────────────────────────────────*/
+        .layout {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 16px;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   GAME ARENA
+───────────────────────────────────────────────────────────────*/
+        .game {
+            width: 400px;
+            height: 520px;
+            background: linear-gradient(180deg, #0b0020 0%, #04000e 100%);
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 2px solid #6600ff66;
+            box-shadow:
+                0 0 0 1px #330066,
+                0 0 40px #5500cc55,
+                0 0 80px #22004422,
+                inset 0 0 80px #1a004408;
+        }
+
+        /* CRT scanlines */
+        .game::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 3px,
+                    rgba(0, 240, 255, 0.018) 3px,
+                    rgba(0, 240, 255, 0.018) 4px);
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* vignette */
+        .game::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: radial-gradient(ellipse at 50% 50%, transparent 50%, #10002888 100%);
+            pointer-events: none;
+            z-index: 51;
+        }
+
+        /* ── HUD ── */
+        .hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            z-index: 20;
+            background: linear-gradient(180deg, #0a002288 0%, transparent 100%);
+            border-bottom: 1px solid #5500cc33;
+        }
+
+        .hud-item {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.52rem;
+            letter-spacing: 2px;
+            color: #7c3aed;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .hud-item .val {
+            display: block;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.88rem;
+            color: #e0d0ff;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        .hud-item .lives-icons {
+            color: #ff3c3c;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+
+        /* ── Player ── */
+        .player {
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-bottom: 44px solid var(--cyan);
+            position: absolute;
+            bottom: 24px;
+            left: 178px;
+            filter: drop-shadow(0 0 12px var(--cyan)) drop-shadow(0 0 28px #00b8ff88);
+            animation: playerFloat 2.2s ease-in-out infinite;
+            z-index: 10;
+            transition: left 0.05s, bottom 0.05s;
+        }
+
+        .player::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 10px;
+            background: radial-gradient(ellipse, #ff7700, transparent);
+            bottom: -54px;
+            left: -8px;
+            border-radius: 50%;
+            animation: engineFlicker 0.12s linear infinite alternate;
+        }
+
+        @keyframes playerFloat {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 12px var(--cyan)) drop-shadow(0 0 28px #00b8ff88);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 20px var(--cyan)) drop-shadow(0 0 40px #00eeffcc);
+            }
+        }
+
+        @keyframes engineFlicker {
+            from {
+                opacity: 0.6;
+                transform: scaleX(0.85) scaleY(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scaleX(1.15) scaleY(1.2);
+            }
+        }
+
+        /* ── Laser ── */
+        .laser {
+            width: 5px;
+            height: 26px;
+            background: linear-gradient(to top, #ff003caa, #ff003c, #ffaac8);
+            border-radius: 3px;
+            position: absolute;
+            bottom: 68px;
+            left: 195px;
+            box-shadow: 0 0 10px var(--red), 0 0 24px #ff003c88, 0 0 40px #ff003c44;
+            animation: shoot 0.85s linear infinite;
+            z-index: 9;
+        }
+
+        @keyframes shoot {
+            0% {
+                bottom: 68px;
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 540px;
+                opacity: 0;
+            }
+        }
+
+        /* ── Enemy ── */
+        .enemy {
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-top: 40px solid var(--green);
+            position: absolute;
+            top: -44px;
+            left: 180px;
+            filter: drop-shadow(0 0 10px var(--green)) drop-shadow(0 0 20px #00ff6688);
+            animation: fall 3.2s linear infinite;
+            z-index: 10;
+        }
+
+        .enemy::before {
+            content: '◉';
+            font-size: 13px;
+            color: #001400;
+            position: absolute;
+            top: -36px;
+            left: -7px;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -44px;
+            }
+
+            100% {
+                top: 550px;
+            }
+        }
+
+        /* ── Arena mini-stars ── */
+        .arena-star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: driftDown linear infinite;
+        }
+
+        @keyframes driftDown {
+            from {
+                transform: translateY(-10px);
+                opacity: 0.5;
+            }
+
+            to {
+                transform: translateY(550px);
+                opacity: 0;
+            }
+        }
+
+        /* ── Explosion particle ── */
+        .explode-dot {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   RIGHT SIDEBAR — KEYS PANEL
+───────────────────────────────────────────────────────────────*/
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ── Panel card ── */
+        .panel {
+            background: linear-gradient(160deg, #100025dd, #06000fdd);
+            border: 1px solid #5500bb44;
+            border-radius: 14px;
+            padding: 16px 14px;
+            width: 200px;
+            box-shadow: 0 0 24px #3300aa22, inset 0 0 30px #22006608;
+            backdrop-filter: blur(8px);
+        }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.58rem;
+            letter-spacing: 3px;
+            color: var(--purple);
+            text-transform: uppercase;
+            text-align: center;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #5500cc33;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .panel-title i {
+            font-size: 0.75rem;
+        }
+
+        /* ── Key row ── */
+        .key-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .key-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Key group (e.g. two keys side by side) */
+        .key-group {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Individual key cap */
+        .key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 32px;
+            padding: 0 7px;
+            background: linear-gradient(180deg, #1f0055 0%, #0c0028 100%);
+            border: 1.5px solid #7733ff;
+            border-bottom-width: 3px;
+            border-bottom-color: #44009a;
+            border-radius: 7px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            color: #c084fc;
+            box-shadow:
+                0 0 8px #6600ff44,
+                inset 0 1px 0 #9966ff22;
+            cursor: default;
+            user-select: none;
+            transition: all 0.08s ease;
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+
+        .key i {
+            font-size: 0.75rem;
+        }
+
+        /* Active press animation (JS controlled) */
+        .key.pressed {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            box-shadow: 0 0 16px #aa44ffaa, inset 0 1px 0 #dd99ff33;
+            background: linear-gradient(180deg, #3300aa 0%, #180055 100%);
+            color: #e8b4ff;
+        }
+
+        .key:hover {
+            background: linear-gradient(180deg, #2a0077 0%, #14003a 100%);
+            box-shadow: 0 0 14px #8844ffaa, inset 0 1px 0 #bb88ff33;
+            transform: translateY(-1px);
+        }
+
+        .key-info {
+            flex: 1;
+        }
+
+        .key-action {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #d4aaff;
+            letter-spacing: 0.4px;
+        }
+
+        .key-desc {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 0.65rem;
+            color: #7c5aaa;
+            letter-spacing: 0.3px;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   LEFT SIDEBAR — STATS PANEL
+───────────────────────────────────────────────────────────────*/
+        .stats-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: linear-gradient(160deg, #100025dd, #06000fdd);
+            border: 1px solid #5500bb44;
+            border-radius: 14px;
+            padding: 14px 14px;
+            width: 150px;
+            box-shadow: 0 0 24px #3300aa22;
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .stat-card .stat-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.52rem;
+            letter-spacing: 3px;
+            color: #7c3aed;
+            text-transform: uppercase;
+        }
+
+        .stat-card .stat-val {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.3rem;
+            color: #e0d0ff;
+            margin-top: 2px;
+        }
+
+        /* Glowing colors per stat */
+        .stat-score i {
+            color: var(--gold);
+            text-shadow: 0 0 14px #ffd70099;
+        }
+
+        .stat-level i {
+            color: var(--cyan);
+            text-shadow: 0 0 14px #00f0ff99;
+        }
+
+        .stat-kills i {
+            color: var(--green);
+            text-shadow: 0 0 14px #39ff1499;
+        }
+
+        .stat-lives i {
+            color: var(--red);
+            text-shadow: 0 0 14px #ff003c99;
+        }
+
+        /* Progress / combo bar */
+        .combo-bar-wrap {
+            background: linear-gradient(160deg, #100025dd, #06000fdd);
+            border: 1px solid #5500bb44;
+            border-radius: 14px;
+            padding: 14px;
+            width: 150px;
+            box-shadow: 0 0 24px #3300aa22;
+            backdrop-filter: blur(8px);
+        }
+
+        .combo-bar-wrap .stat-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.52rem;
+            letter-spacing: 3px;
+            color: var(--pink);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+            text-align: center;
+        }
+
+        .combo-bar-track {
+            height: 8px;
+            border-radius: 4px;
+            background: #1a0040;
+            overflow: hidden;
+            border: 1px solid #5500cc44;
+        }
+
+        .combo-bar-fill {
+            height: 100%;
+            width: 40%;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            border-radius: 4px;
+            box-shadow: 0 0 8px var(--pink);
+            transition: width 0.3s ease;
+            animation: comboPulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes comboPulse {
+            from {
+                opacity: 0.8;
+            }
+
+            to {
+                opacity: 1;
+                box-shadow: 0 0 16px var(--pink);
+            }
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   FOOTER BADGE
+───────────────────────────────────────────────────────────────*/
+        footer {
+            position: relative;
+            z-index: 2;
+            margin-top: 18px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.6rem;
+            color: #44005599;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   TOAST NOTIFICATION
+───────────────────────────────────────────────────────────────*/
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--cyan);
+            background: #05001888;
+            border: 1px solid var(--cyan);
+            border-radius: 8px;
+            padding: 10px 20px;
+            box-shadow: 0 0 20px #00f0ff44;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+   SHIELD BAR (bottom of arena)
+───────────────────────────────────────────────────────────────*/
+        .shield-bar {
+            position: absolute;
+            bottom: 6px;
+            left: 14px;
+            right: 14px;
+            height: 4px;
+            border-radius: 2px;
+            background: #0a002a;
+            overflow: hidden;
+            z-index: 20;
+            border: 1px solid #33006644;
+        }
+
+        .shield-fill {
+            height: 100%;
+            width: 75%;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            box-shadow: 0 0 6px var(--cyan);
+            border-radius: 2px;
+            animation: shieldPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes shieldPulse {
+            from {
+                opacity: 0.7;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PARTICLES BACKGROUND -->
+    <div id="particles-js"></div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">GAME READY</div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="game-title animate__animated animate__fadeInDown">
+            <i class="fa-solid fa-rocket"></i> LASER DEFENDER
+        </div>
+        <div class="subtitle animate__animated animate__fadeIn animate__delay-1s">
+            &mdash;&nbsp; ultra edition &nbsp;&mdash;
+        </div>
+    </header>
+
+    <!-- ════════ MAIN LAYOUT ════════ -->
+    <div class="layout">
+
+        <!-- ── LEFT STATS PANEL ── -->
+        <div class="stats-panel animate__animated animate__fadeInLeft animate__delay-1s">
+
+            <div class="stat-card stat-score">
+                <i class="fa-solid fa-star"></i>
+                <span class="stat-label">Score</span>
+                <div class="stat-val" id="scoreVal">0</div>
+            </div>
+
+            <div class="stat-card stat-level">
+                <i class="fa-solid fa-layer-group"></i>
+                <span class="stat-label">Level</span>
+                <div class="stat-val" id="levelVal">01</div>
+            </div>
+
+            <div class="stat-card stat-kills">
+                <i class="fa-solid fa-skull"></i>
+                <span class="stat-label">Kills</span>
+                <div class="stat-val" id="killsVal">0</div>
+            </div>
+
+            <div class="stat-card stat-lives">
+                <i class="fa-solid fa-heart"></i>
+                <span class="stat-label">Lives</span>
+                <div class="stat-val" id="livesVal">3</div>
+            </div>
+
+            <div class="combo-bar-wrap">
+                <span class="stat-label"><i class="fa-solid fa-bolt"></i> POWER</span>
+                <div class="combo-bar-track">
+                    <div class="combo-bar-fill" id="powerBar"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── GAME ARENA ── -->
+        <div class="game" id="arena">
+
+            <!-- HUD strip inside arena -->
+            <div class="hud">
+                <div class="hud-item">SCORE<span class="val" id="hudScore">0</span></div>
+                <div class="hud-item">
+                    <i class="fa-solid fa-shield-halved" style="color:#7c3aed;font-size:0.7rem;"></i>
+                    SHIELD
+                </div>
+                <div class="hud-item">LIVES<span class="val lives-icons" id="hudLives">♥ ♥ ♥</span></div>
+            </div>
+
+            <!-- Player -->
+            <div class="player" id="player"></div>
+
+            <!-- Laser -->
+            <div class="laser" id="laser"></div>
+
+            <!-- Enemy -->
+            <div class="enemy" id="enemy"></div>
+
+            <!-- Shield bar -->
+            <div class="shield-bar">
+                <div class="shield-fill" id="shieldFill"></div>
+            </div>
+
+        </div>
+
+        <!-- ── RIGHT KEYS PANEL ── -->
+        <div class="sidebar animate__animated animate__fadeInRight animate__delay-1s">
+
+            <!-- Movement -->
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fa-solid fa-gamepad"></i> MOVEMENT
+                </div>
+
+                <!-- WASD row -->
+                <div class="key-row" style="justify-content:center; margin-bottom:4px;">
+                    <div class="key" id="kW">W</div>
+                </div>
+                <div class="key-row" style="justify-content:center; margin-bottom:12px;">
+                    <div class="key" id="kA">A</div>
+                    <div class="key" id="kS">S</div>
+                    <div class="key" id="kD">D</div>
+                </div>
+
+                <!-- Arrows -->
+                <div class="key-row" style="justify-content:center; margin-bottom:4px;">
+                    <div class="key" id="kUp"><i class="fa-solid fa-arrow-up"></i></div>
+                </div>
+                <div class="key-row" style="justify-content:center; margin-bottom:12px;">
+                    <div class="key" id="kLeft"><i class="fa-solid fa-arrow-left"></i></div>
+                    <div class="key" id="kDown"><i class="fa-solid fa-arrow-down"></i></div>
+                    <div class="key" id="kRight"><i class="fa-solid fa-arrow-right"></i></div>
+                </div>
+
+                <!-- Remaining actions -->
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kSpace" style="min-width:80px;font-size:0.55rem;letter-spacing:1px;">SPACE
+                        </div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Fire</div>
+                        <div class="key-desc">Shoot laser</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Keys -->
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fa-solid fa-sliders"></i> SYSTEM
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kP">P</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Pause</div>
+                        <div class="key-desc">Freeze game</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kR">R</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Restart</div>
+                        <div class="key-desc">New game</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kM">M</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Mute</div>
+                        <div class="key-desc">Toggle sound</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kB">B</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Bomb</div>
+                        <div class="key-desc">Clear screen</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kEsc">ESC</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Menu</div>
+                        <div class="key-desc">Back to menu</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kF">F</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Fullscreen</div>
+                        <div class="key-desc">Toggle view</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kShift" style="font-size:0.55rem;min-width:42px;">⇧</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Boost</div>
+                        <div class="key-desc">Speed burst</div>
+                    </div>
+                </div>
+
+                <div class="key-row">
+                    <div class="key-group">
+                        <div class="key" id="kTab" style="font-size:0.55rem;min-width:42px;">TAB</div>
+                    </div>
+                    <div class="key-info">
+                        <div class="key-action">Stats</div>
+                        <div class="key-desc">Show leaderboard</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end sidebar -->
+    </div><!-- end layout -->
+
+    <footer>&copy; 2025 &mdash; Laser Defender Ultra &mdash; All Systems Online</footer>
+
+    <!-- ════════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════════ -->
+    <script>
+        /* ── particles.js config ── */
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 90, density: { enable: true, value_area: 900 } },
+                color: { value: ["#a855f7", "#00f0ff", "#f059ff", "#ffffff"] },
+                shape: { type: "circle" },
+                opacity: {
+                    value: 0.5, random: true,
+                    anim: { enable: true, speed: 0.6, opacity_min: 0.1, sync: false }
+                },
+                size: {
+                    value: 2, random: true,
+                    anim: { enable: true, speed: 1.5, size_min: 0.3, sync: false }
+                },
+                line_linked: {
+                    enable: true, distance: 130, color: "#5500cc",
+                    opacity: 0.18, width: 1
+                },
+                move: {
+                    enable: true, speed: 0.8, direction: "none",
+                    random: true, straight: false, out_mode: "out"
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                },
+                modes: {
+                    repulse: { distance: 80, duration: 0.4 },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+
+        /* ── GSAP Title entrance ── */
+        gsap.from(".game-title", { y: -40, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from(".subtitle", { y: -20, opacity: 0, duration: 1, delay: 0.4, ease: "power2.out" });
+        gsap.from(".game", { scale: 0.92, opacity: 0, duration: 0.9, delay: 0.6, ease: "back.out(1.4)" });
+
+        /* ── Arena drifting stars ── */
+        const arena = document.getElementById('arena');
+        for (let i = 0; i < 35; i++) {
+            const s = document.createElement('div');
+            s.className = 'arena-star';
+            const sz = Math.random() * 2.2 + 0.6;
+            const dur = (Math.random() * 5 + 3).toFixed(1);
+            s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-duration:${dur}s;animation-delay:-${(Math.random() * parseFloat(dur)).toFixed(1)}s;`;
+            arena.appendChild(s);
+        }
+
+        /* ── Player movement ── */
+        const player = document.getElementById('player');
+        let px = 178, py = 24;
+        const STEP = 18;
+
+        function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+        function flashKey(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('pressed');
+            setTimeout(() => el.classList.remove('pressed'), 180);
+        }
+
+        function moveSFX() {
+            // Anime.js micro-shake on player
+            anime({ targets: '#player', translateX: [{ value: -3, duration: 40 }, { value: 3, duration: 40 }, { value: 0, duration: 40 }], easing: 'linear' });
+        }
+
+        document.addEventListener('keydown', e => {
+            const aW = arena.offsetWidth;
+            const aH = arena.offsetHeight;
+
+            switch (e.key) {
+                case 'ArrowLeft': case 'a': case 'A':
+                    px = clamp(px - STEP, 0, aW - 44);
+                    flashKey(e.key === 'ArrowLeft' ? 'kLeft' : 'kA');
+                    moveSFX(); break;
+                case 'ArrowRight': case 'd': case 'D':
+                    px = clamp(px + STEP, 0, aW - 44);
+                    flashKey(e.key === 'ArrowRight' ? 'kRight' : 'kD');
+                    moveSFX(); break;
+                case 'ArrowUp': case 'w': case 'W':
+                    py = clamp(py + STEP, 0, aH - 60);
+                    flashKey(e.key === 'ArrowUp' ? 'kUp' : 'kW');
+                    moveSFX(); break;
+                case 'ArrowDown': case 's': case 'S':
+                    py = clamp(py - STEP, 0, aH - 60);
+                    flashKey(e.key === 'ArrowDown' ? 'kDown' : 'kS');
+                    moveSFX(); break;
+                case ' ':
+                    flashKey('kSpace');
+                    spawnBurst(px + 22, aH - py - 44);
+                    break;
+                case 'p': case 'P': flashKey('kP'); showToast('PAUSED'); break;
+                case 'r': case 'R': flashKey('kR'); showToast('RESTARTING…'); break;
+                case 'm': case 'M': flashKey('kM'); showToast('MUTE TOGGLED'); break;
+                case 'b': case 'B': flashKey('kB'); bombEffect(); break;
+                case 'Escape': flashKey('kEsc'); showToast('MENU'); break;
+                case 'f': case 'F': flashKey('kF'); showToast('FULLSCREEN'); break;
+                case 'Shift': flashKey('kShift'); showToast('BOOST!'); break;
+                case 'Tab':
+                    e.preventDefault();
+                    flashKey('kTab');
+                    showToast('LEADERBOARD'); break;
+            }
+
+            player.style.left = px + 'px';
+            player.style.bottom = py + 'px';
+
+            // Sync laser position
+            document.getElementById('laser').style.left = (px + 17) + 'px';
+        });
+
+        /* ── Toast helper ── */
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            gsap.killTweensOf(t);
+            gsap.fromTo(t,
+                { opacity: 0, y: -10 },
+                {
+                    opacity: 1, y: 0, duration: 0.25, ease: 'power2.out',
+                    onComplete: () => gsap.to(t, { opacity: 0, delay: 1.2, duration: 0.4 })
+                }
+            );
+        }
+
+        /* ── Spawn laser burst (Anime.js) ── */
+        function spawnBurst(x, y) {
+            for (let i = 0; i < 6; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'explode-dot';
+                const colors = ['#ff003c', '#ff99bb', '#ff6688', '#ffaacc'];
+                dot.style.cssText = `left:${x}px;bottom:${y + 50}px;background:${colors[i % colors.length]};box-shadow:0 0 6px #ff003c;`;
+                arena.appendChild(dot);
+                anime({
+                    targets: dot,
+                    left: x + (Math.random() - 0.5) * 80,
+                    bottom: (y + 50) + Math.random() * 60,
+                    opacity: [1, 0],
+                    duration: 500 + Math.random() * 300,
+                    easing: 'easeOutExpo',
+                    complete: () => dot.remove()
+                });
+            }
+        }
+
+        /* ── Bomb screen-clear effect ── */
+        function bombEffect() {
+            showToast('BOMB! 💥');
+            gsap.to('#arena', {
+                boxShadow: '0 0 0 1px #330066, 0 0 80px #ff003ccc, 0 0 160px #ff003c66, inset 0 0 80px #ff003c22',
+                duration: 0.15, yoyo: true, repeat: 3,
+                onComplete: () => gsap.to('#arena', {
+                    boxShadow: '0 0 0 1px #330066, 0 0 40px #5500cc55, 0 0 80px #22004422, inset 0 0 80px #1a004408',
+                    duration: 0.6
+                })
+            });
+        }
+
+        /* ── Pulsing score ticker (Anime.js) ── */
+        let score = 0;
+        setInterval(() => {
+            score += Math.floor(Math.random() * 15);
+            document.getElementById('scoreVal').textContent = score;
+            document.getElementById('hudScore').textContent = score;
+            anime({
+                targets: ['#scoreVal', '#hudScore'],
+                scale: [1.25, 1],
+                duration: 280,
+                easing: 'easeOutBack'
+            });
+        }, 2200);
+
+        /* ── GSAP arena border pulse ── */
+        gsap.to('#arena', {
+            boxShadow: '0 0 0 1px #330066, 0 0 60px #6600ffaa, 0 0 120px #33008844, inset 0 0 80px #1a004418',
+            duration: 2,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut'
+        });
+
+        /* ── Opening toast ── */
+        setTimeout(() => showToast('LASER DEFENDER — READY'), 800);
+    </script>
+</body>
+
+</html>

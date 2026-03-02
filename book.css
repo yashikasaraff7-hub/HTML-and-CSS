@@ -1,0 +1,81 @@
+*⁠{
+    margin: 20px;
+    padding: 20px;
+    font-family: "Comic Sans MS", cursive;
+    transform: rotate(1deg);
+}
+
+/* Navbar disaster */
+.navbar {
+    flex-direction: column;
+    background: hotpink;
+    border: 10px dashed lime;
+}
+
+.left img {
+    transform: rotate(180deg) scale(1.5);
+}
+
+.right {
+    flex-direction: column-reverse;
+}
+
+/* Inputs from hell */
+input {
+    background: black;
+    color: yellow;
+    border: 5px dotted red;
+}
+
+/* Buttons screaming */
+button {
+    background: red;
+    color: cyan;
+    font-size: 24px;
+    border-radius: 50%;
+    transform: skew(20deg);
+}
+
+/* Hero chaos */
+.hero {
+    background-image: repeating-linear-gradient(
+        45deg,
+        red,
+        yellow 10px,
+        green 20px
+    );
+    height: auto;
+}
+
+.hero-content {
+    color: black;
+    background: yellow;
+    border: 8px solid purple;
+    transform: rotate(-3deg);
+}
+
+/* Featured section gone wild */
+.featured {
+    background: black;
+    color: white;
+}
+
+.book-list {
+    flex-direction: column;
+}
+
+/* Books floating away */
+.book {
+    transform: rotate(10deg) translateX(50px);
+}
+
+.book img {
+    filter: blur(4px) hue-rotate(180deg);
+    border-radius: 50%;
+}
+
+.book p {
+    font-size: 28px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}

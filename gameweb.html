@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Laser Defender</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:rgb(243, 3, 87);
+color:rgb(255, 255, 255);
+text-align:center;
+}
+
+
+header{
+background:#111;
+padding:15px;
+}
+
+
+.game{
+width:400px;
+height:500px;
+background:#222;
+margin:20px auto;
+position:relative;
+overflow:hidden;
+border:2px solid rgb(4, 176, 239);
+}
+
+
+.player{
+width:50px;
+height:20px;
+background:cyan;
+position:absolute;
+bottom:20px;
+left:170px;
+}
+
+
+.laser{
+width:4px;
+height:15px;
+background:red;
+position:absolute;
+bottom:40px;
+left:193px;
+animation:shoot 1s linear infinite;
+}
+
+
+.enemy{
+width:40px;
+height:20px;
+background:lime;
+position:absolute;
+top:-20px;
+left:180px;
+animation:fall 3s linear infinite;
+}
+
+
+footer{
+background:#111;
+padding:10px;
+margin-top:20px;
+}
+
+
+@keyframes shoot{
+0%{bottom:40px;}
+100%{bottom:500px;}
+}
+
+@keyframes fall{
+0%{top:-20px;}
+100%{top:500px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚀 Laser Defender Game</h1>
+<p>A Laser Defender game is a 2D shooting arcade-style game where a player controls a spaceship (or defender) and shoots lasers to destroy incoming enemies while trying to survive.</p>
+</header>
+
+<section>
+<h2>Laser Defender Game</h2>
+<p>This is a simple laser defender style game.</p>
+</section>
+
+<div class="game">
+
+<div class="player"></div>
+
+<div class="laser"></div>
+
+<div class="enemy"></div>
+
+</div>
+
+<footer>
+<p>2026 Mini Project</p>
+</footer>
+
+</body>
+</html>
+

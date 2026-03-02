@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — From First Pages to Final Chapters</title>
+  <meta name="description" content="Curated books for every age — Kids, Tweens, Teens, and Adults.">
+
+  <!-- FONTS -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Space+Grotesk:wght@300;400;600;700&family=Cinzel:wght@400;700&family=Nunito:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <style>
+    :root {
+      --midnight: #0d0b1e;
+      --gold: #e8c96d;
+      --rose: #e96b8a;
+      --violet: #9b59d0;
+      --teal: #38c9b0;
+      --sky: #5ab4f5;
+      --orange: #f5934a;
+      --muted: rgba(255, 255, 255, 0.55);
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--midnight);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0917;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--gold), var(--violet));
+      border-radius: 3px;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 7%;
+      background: rgba(13, 11, 30, 0.8);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 100px 10% 60px;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -5%, rgba(155, 89, 208, .3) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 110%, rgba(233, 107, 138, .2) 0%, transparent 60%);
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 7vw, 88px);
+      font-weight: 900;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 50%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      transition: all .3s;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-deep, #b8972b), var(--rose));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(232, 201, 109, .3);
+    }
+
+    .filter-btn.active {
+      color: #fff;
+    }
+
+    /* ── AGE PILL ── */
+    .age-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      border-radius: 50px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* ── BIFURCATION TREE ── */
+    .bif-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 10px 0;
+      overflow: visible;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bif-wrap svg {
+      width: 420px;
+      height: 70px;
+      overflow: visible;
+    }
+
+    .bif-line {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: draw 1.6s ease forwards;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 64px 7%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 700;
+    }
+
+    .section-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── BOOK GRID ── */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── BOOK CARD ── */
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, .4);
+      transition: transform .35s cubic-bezier(.25, .8, .25, 1), box-shadow .35s, border-color .35s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .book-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 22px 56px rgba(0, 0, 0, .55);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s;
+    }
+
+    .book-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-genre {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .card-author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .stars {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .card-year {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* accent borders */
+    .kids-grid .book-card {
+      border-top: 3px solid var(--sky);
+    }
+
+    .kids-grid .book-card:hover {
+      box-shadow: 0 22px 56px rgba(90, 180, 245, .2);
+      border-color: var(--sky);
+    }
+
+    .tweens-grid .book-card {
+      border-top: 3px solid var(--orange);
+    }
+
+    .tweens-grid .book-card:hover {
+      box-shadow: 0 22px 56px rgba(245, 147, 74, .2);
+      border-color: var(--orange);
+    }
+
+    .ya-grid .book-card {
+      border-top: 3px solid var(--violet);
+    }
+
+    .ya-grid .book-card:hover {
+      box-shadow: 0 22px 56px rgba(155, 89, 208, .2);
+      border-color: var(--violet);
+    }
+
+    .adult-grid .book-card {
+      border-top: 3px solid var(--gold);
+    }
+
+    .adult-grid .book-card:hover {
+      box-shadow: 0 22px 56px rgba(232, 201, 109, .2);
+      border-color: var(--gold);
+    }
+
+    /* kids bg */
+    #kids {
+      background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(90, 180, 245, .07) 0%, transparent 70%);
+    }
+
+    #tweens {
+      background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(245, 147, 74, .07) 0%, transparent 70%);
+    }
+
+    #ya {
+      background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(155, 89, 208, .07) 0%, transparent 70%);
+    }
+
+    #adult {
+      background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(232, 201, 109, .07) 0%, transparent 70%);
+    }
+
+    /* ── QUOTE ── */
+    .quote-strip {
+      text-align: center;
+      padding: 60px 10%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(155, 89, 208, .1), rgba(233, 107, 138, .08));
+    }
+
+    .quote-strip blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(20px, 3vw, 32px);
+      color: #f5e5a0;
+      line-height: 1.65;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .quote-strip cite {
+      display: block;
+      margin-top: 16px;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── HIDDEN ── */
+    [data-age]:not(.visible) {
+      display: none;
+    }
+
+    [data-age].visible {
+      display: block;
+    }
+
+    /* ── EXPLORE BTN ── */
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #b8972b, var(--rose));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .5px;
+      box-shadow: 0 0 40px rgba(232, 201, 109, .3);
+      transition: transform .3s, box-shadow .3s;
+      animation: floatY 4s ease-in-out infinite;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 60px rgba(232, 201, 109, .5);
+    }
+
+    @keyframes floatY {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-7px)
+      }
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, .75);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #1a1630;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+      animation: popIn .35s cubic-bezier(.25, .8, .25, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.85);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 26px;
+    }
+
+    .modal-genre {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .modal-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .75);
+      line-height: 1.7;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color .2s;
+      background: none;
+      border: none;
+    }
+
+    .modal-close:hover {
+      color: var(--rose);
+    }
+
+    .modal-wrap {
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: rgba(0, 0, 0, .5);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      letter-spacing: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 14px 0;
+    }
+
+    .footer-icons a {
+      color: var(--muted);
+      font-size: 16px;
+      transition: color .3s;
+      text-decoration: none;
+    }
+
+    .footer-icons a:hover {
+      color: var(--gold);
+    }
+
+    footer p {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">BOOKNEST</div>
+    <ul class="nav-links">
+      <li><a href="#kids">Kids</a></li>
+      <li><a href="#tweens">Tweens</a></li>
+      <li><a href="#ya">Young Adult</a></li>
+      <li><a href="#adult">Adult</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="eyebrow"><i class="fa-solid fa-star"></i> &nbsp; Every Age. Every Story. One Place.</p>
+    <h1>A Book for<br>Every Soul</h1>
+    <p class="hero-sub">From magical picture books to timeless adult classics — explore curated reads across every
+      chapter of life.</p>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="filterBooks('all',this)">
+        <i class="fa-solid fa-border-all"></i> All Books
+      </button>
+      <button class="filter-btn" data-filter="kids" onclick="filterBooks('kids',this)">
+        <i class="fa-solid fa-child"></i> Kids (3–8)
+      </button>
+      <button class="filter-btn" data-filter="tweens" onclick="filterBooks('tweens',this)">
+        <i class="fa-solid fa-puzzle-piece"></i> Tweens (9–12)
+      </button>
+      <button class="filter-btn" data-filter="ya" onclick="filterBooks('ya',this)">
+        <i class="fa-solid fa-wand-sparkles"></i> Young Adult (13–17)
+      </button>
+      <button class="filter-btn" data-filter="adult" onclick="filterBooks('adult',this)">
+        <i class="fa-solid fa-book-open"></i> Adult (18+)
+      </button>
+    </div>
+
+    <a href="#kids" class="hero-btn" id="exploreBtn">
+      <i class="fa-solid fa-book-bookmark"></i> Explore Books
+    </a>
+  </header>
+
+  <!-- ══ BIFURCATION: HERO → Kids / Adult ══ -->
+  <div class="bif-wrap">
+    <svg viewBox="0 0 420 70" fill="none">
+      <path class="bif-line" d="M210 0 C210 20 80 35 20 70" stroke="#5ab4f5" stroke-width="1.8" fill="none" />
+      <path class="bif-line" d="M210 0 C210 20 340 35 400 70" stroke="#f5934a" stroke-width="1.8" fill="none"
+        style="animation-delay:.3s" />
+      <path class="bif-line" d="M210 0 C210 25 80 45 80 70" stroke="#9b59d0" stroke-width="1" fill="none"
+        style="animation-delay:.5s" />
+      <path class="bif-line" d="M210 0 C210 25 340 45 340 70" stroke="#e8c96d" stroke-width="1" fill="none"
+        style="animation-delay:.5s" />
+      <circle cx="210" cy="0" r="4" fill="#e8c96d" />
+      <circle cx="20" cy="70" r="3" fill="#5ab4f5" />
+      <circle cx="400" cy="70" r="3" fill="#f5934a" />
+      <circle cx="80" cy="70" r="2" fill="#9b59d0" />
+      <circle cx="340" cy="70" r="2" fill="#e8c96d" />
+    </svg>
+  </div>
+
+  <!-- ══ KIDS SECTION ══ -->
+  <section class="section" id="kids" data-age="kids">
+    <div class="section-header" data-aos="fade-up">
+      <span class="age-pill"
+        style="background:rgba(90,180,245,.14);color:var(--sky);border:1px solid rgba(90,180,245,.3)">
+        <i class="fa-solid fa-child"></i> Ages 3 – 8
+      </span>
+      <h2 style="color:var(--sky)">Children's Books</h2>
+      <p>Magical worlds, colourful adventures & first lessons</p>
+    </div>
+    <div class="book-grid kids-grid">
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="0"
+        onclick="openModal('The Very Hungry Caterpillar','Eric Carle','Picture Book','https://covers.openlibrary.org/b/id/8739161-L.jpg','1969',
+         'A classic picture book following a caterpillar as it eats through a wide variety of food before transforming into a butterfly. Perfect for toddlers learning counting and days of the week.')">
+        <img src="https://covers.openlibrary.org/b/id/8739161-L.jpg" alt="The Very Hungry Caterpillar">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--sky)">Picture Book</div>
+          <h3>The Very Hungry Caterpillar</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--sky)"></i> Eric Carle</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1969</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="60"
+        onclick="openModal('Where the Wild Things Are','Maurice Sendak','Fantasy','https://covers.openlibrary.org/b/id/8226191-L.jpg','1963',
+         'Max, sent to bed without supper, imagines sailing to a land of wild monsters who crown him their king. A timeless tale about imagination and the comfort of home.')">
+        <img src="https://covers.openlibrary.org/b/id/8226191-L.jpg" alt="Where the Wild Things Are">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--sky)">Fantasy</div>
+          <h3>Where the Wild Things Are</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--sky)"></i> Maurice Sendak</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1963</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="120"
+        onclick="openModal('Matilda','Roald Dahl','Children\'s Fiction','https://covers.openlibrary.org/b/id/7984916-L.jpg','1988',
+         'Matilda is a brilliant girl with telekinetic powers who finds her true family in a kind teacher. A witty and empowering story about the power of books and brains.')">
+        <img src="https://covers.openlibrary.org/b/id/7984916-L.jpg" alt="Matilda">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--sky)">Children's Fiction</div>
+          <h3>Matilda</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--sky)"></i> Roald Dahl</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1988</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="180"
+        onclick="openModal('Charlotte\'s Web','E.B. White','Animal Fiction','https://covers.openlibrary.org/b/id/8091016-L.jpg','1952',
+         'A spider named Charlotte uses her web to save her pig friend Wilbur from being slaughtered. A tender story about friendship, loyalty and sacrifice.')">
+        <img src="https://covers.openlibrary.org/b/id/8091016-L.jpg" alt="Charlotte's Web">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--sky)">Animal Fiction</div>
+          <h3>Charlotte's Web</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--sky)"></i> E.B. White</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1952</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BIFURCATION 2 -->
+  <div class="bif-wrap">
+    <svg viewBox="0 0 420 60" fill="none">
+      <path class="bif-line" d="M0 0 Q210 30 420 0" stroke="#f5934a" stroke-width="1.5" fill="none" />
+      <path class="bif-line" d="M60 0 Q210 50 360 0" stroke="#9b59d0" stroke-width="1" fill="none"
+        style="animation-delay:.4s" />
+      <circle cx="210" cy="24" r="3.5" fill="#f5934a" />
+    </svg>
+  </div>
+
+  <!-- ══ TWEENS SECTION ══ -->
+  <section class="section" id="tweens" data-age="tweens">
+    <div class="section-header" data-aos="fade-up">
+      <span class="age-pill"
+        style="background:rgba(245,147,74,.14);color:var(--orange);border:1px solid rgba(245,147,74,.3)">
+        <i class="fa-solid fa-puzzle-piece"></i> Ages 9 – 12
+      </span>
+      <h2 style="color:var(--orange)">Tweens & Middle Grade</h2>
+      <p>Adventures, mysteries & school-life stories</p>
+    </div>
+    <div class="book-grid tweens-grid">
+
+      <div class="book-card" data-aos="fade-up" data-aos-delay="0"
+        onclick="openModal('Harry Potter and the Sorcerer\'s Stone','J.K. Rowling','Fantasy','https://covers.openlibrary.org/b/id/8279256-L.jpg','1997',
+         'Harry Potter discovers he is a wizard and enters Hogwarts School of Witchcraft and Wizardry. A magical journey of friendship, courage and discovery that captured the world.')">
+        <img src="https://covers.openlibrary.org/b/id/8279256-L.jpg" alt="Harry Potter">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--orange)">Fantasy</div>
+          <h3>Harry Potter & the Sorcerer's Stone</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--orange)"></i> J.K. Rowling</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--orange)">★★★★★</div><span class="card-year">1997</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="fade-up" data-aos-delay="70"
+        onclick="openModal('Diary of a Wimpy Kid','Jeff Kinney','Humour','https://covers.openlibrary.org/b/id/10775341-L.jpg','2007',
+         'Greg Heffley chronicles his misadventures in middle school through hilarious diary entries and stick figure drawings. Relatable, funny and brilliantly observed.')">
+        <img src="https://covers.openlibrary.org/b/id/10775341-L.jpg" alt="Diary of a Wimpy Kid">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--orange)">Humour</div>
+          <h3>Diary of a Wimpy Kid</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--orange)"></i> Jeff Kinney</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--orange)">★★★★☆</div><span class="card-year">2007</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="fade-up" data-aos-delay="140"
+        onclick="openModal('Percy Jackson & the Lightning Thief','Rick Riordan','Mythology','https://covers.openlibrary.org/b/id/7222246-L.jpg','2005',
+         'Twelve-year-old Percy Jackson discovers he is the son of a Greek god and must prevent a war among the Olympians. Action-packed mythology reimagined for modern kids.')">
+        <img src="https://covers.openlibrary.org/b/id/7222246-L.jpg" alt="Percy Jackson">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--orange)">Mythology · Adventure</div>
+          <h3>Percy Jackson & the Lightning Thief</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--orange)"></i> Rick Riordan</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--orange)">★★★★★</div><span class="card-year">2005</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="fade-up" data-aos-delay="210"
+        onclick="openModal('The Lion, the Witch and the Wardrobe','C.S. Lewis','Fantasy','https://covers.openlibrary.org/b/id/7352161-L.jpg','1950',
+         'Four siblings step through a wardrobe into Narnia, a magical world in eternal winter ruled by the White Witch. An epic allegory of good versus evil and faith.')">
+        <img src="https://covers.openlibrary.org/b/id/7352161-L.jpg" alt="Narnia">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--orange)">Fantasy · Classic</div>
+          <h3>The Lion, the Witch and the Wardrobe</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--orange)"></i> C.S. Lewis</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--orange)">★★★★★</div><span class="card-year">1950</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BIFURCATION 3 -->
+  <div class="bif-wrap">
+    <svg viewBox="0 0 420 70" fill="none">
+      <path class="bif-line" d="M0 70 C140 40 280 20 420 0" stroke="#9b59d0" stroke-width="1.5" fill="none" />
+      <path class="bif-line" d="M0 70 C140 55 280 45 420 20" stroke="#e8c96d" stroke-width="1" fill="none"
+        style="animation-delay:.3s" />
+      <circle cx="210" cy="35" r="3" fill="#9b59d0" />
+    </svg>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-strip" data-aos="fade-up">
+    <blockquote>"Not all those who wander are lost."</blockquote>
+    <cite>— J.R.R. Tolkien, The Fellowship of the Ring</cite>
+  </div>
+
+  <!-- ══ YOUNG ADULT SECTION ══ -->
+  <section class="section" id="ya" data-age="ya">
+    <div class="section-header" data-aos="fade-up">
+      <span class="age-pill"
+        style="background:rgba(155,89,208,.14);color:var(--violet);border:1px solid rgba(155,89,208,.3)">
+        <i class="fa-solid fa-wand-sparkles"></i> Ages 13 – 17
+      </span>
+      <h2 style="color:var(--violet)">Young Adult</h2>
+      <p>Dystopia, romance, identity & coming of age</p>
+    </div>
+    <div class="book-grid ya-grid">
+
+      <div class="book-card" data-aos="fade-right" data-aos-delay="0"
+        onclick="openModal('The Hunger Games','Suzanne Collins','Dystopia','https://covers.openlibrary.org/b/id/8226191-L.jpg','2008',
+         'Katniss Everdeen volunteers to take her sister\'s place in a televised death match in a dystopian future. A gripping story of survival, identity and rebellion.')">
+        <img src="https://covers.openlibrary.org/b/id/8226191-L.jpg" alt="Hunger Games">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--violet)">Dystopia</div>
+          <h3>The Hunger Games</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--violet)"></i> Suzanne Collins</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--violet)">★★★★★</div><span class="card-year">2008</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="fade-right" data-aos-delay="80"
+        onclick="openModal('The Fault in Our Stars','John Green','Romance','https://covers.openlibrary.org/b/id/9264647-L.jpg','2012',
+         'Two teenagers with cancer fall in love, sharing a remarkable journey that proves life is extraordinary even when it is heartbreakingly brief.')">
+        <img src="https://covers.openlibrary.org/b/id/9264647-L.jpg" alt="The Fault in Our Stars">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--violet)">Romance · Drama</div>
+          <h3>The Fault in Our Stars</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--violet)"></i> John Green</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--violet)">★★★★★</div><span class="card-year">2012</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="fade-right" data-aos-delay="160"
+        onclick="openModal('Divergent','Veronica Roth','Sci-Fi Dystopia','https://covers.openlibrary.org/b/id/10527843-L.jpg','2011',
+         'In a future Chicago divided into factions, Beatrice Prior discovers she is Divergent and uncovers a conspiracy threatening her society. Thrilling and thought-provoking.')">
+        <img src="https://covers.openlibrary.org/b/id/10527843-L.jpg" alt="Divergent">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--violet)">Sci-Fi · Dystopia</div>
+          <h3>Divergent</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--violet)"></i> Veronica Roth</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--violet)">★★★★☆</div><span class="card-year">2011</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="fade-right" data-aos-delay="240"
+        onclick="openModal('Six of Crows','Leigh Bardugo','Fantasy · Heist','https://covers.openlibrary.org/b/id/12003204-L.jpg','2015',
+         'Six dangerous outcasts plan a heist that could make them rich, in a dark and magical world. A razor-sharp ensemble fantasy filled with moral complexity.')">
+        <img src="https://covers.openlibrary.org/b/id/12003204-L.jpg" alt="Six of Crows">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--violet)">Fantasy · Heist</div>
+          <h3>Six of Crows</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--violet)"></i> Leigh Bardugo</div>
+          <div class="card-footer">
+            <div class="stars" style="color:var(--violet)">★★★★★</div><span class="card-year">2015</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BIFURCATION 4 -->
+  <div class="bif-wrap">
+    <svg viewBox="0 0 420 60" fill="none">
+      <path class="bif-line" d="M210 0 Q120 30 0 60" stroke="#e8c96d" stroke-width="1.8" fill="none" />
+      <path class="bif-line" d="M210 0 Q300 30 420 60" stroke="#e96b8a" stroke-width="1.8" fill="none"
+        style="animation-delay:.3s" />
+      <circle cx="210" cy="0" r="4" fill="#e8c96d" />
+    </svg>
+  </div>
+
+  <!-- ══ ADULT SECTION ══ -->
+  <section class="section" id="adult" data-age="adult">
+    <div class="section-header" data-aos="fade-up">
+      <span class="age-pill"
+        style="background:rgba(232,201,109,.14);color:var(--gold);border:1px solid rgba(232,201,109,.3)">
+        <i class="fa-solid fa-book-open"></i> Ages 18+
+      </span>
+      <h2 style="color:var(--gold)">Adult Literary Fiction & Non-Fiction</h2>
+      <p>Masterworks of prose, philosophy, history & human experience</p>
+    </div>
+    <div class="book-grid adult-grid">
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="0"
+        onclick="openModal('1984','George Orwell','Dystopia · Classic','https://covers.openlibrary.org/b/id/7222246-L.jpg','1949',
+         'In a totalitarian future, Winston Smith secretly rebels against Big Brother\'s all-seeing surveillance state. Orwell\'s chilling masterpiece remains terrifyingly relevant.')">
+        <img src="https://covers.openlibrary.org/b/id/7222246-L.jpg" alt="1984">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--gold)">Dystopia · Classic</div>
+          <h3>1984</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--gold)"></i> George Orwell</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1949</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="70"
+        onclick="openModal('Sapiens: A Brief History of Humankind','Yuval Noah Harari','Non-Fiction · History','https://covers.openlibrary.org/b/id/8739161-L.jpg','2011',
+         'A sweeping narrative of humanity\'s history from the Stone Age to the modern era. Harari challenges conventional wisdom about what makes us human and where we are headed.')">
+        <img src="https://covers.openlibrary.org/b/id/8739161-L.jpg" alt="Sapiens">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--gold)">Non-Fiction · History</div>
+          <h3>Sapiens</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--gold)"></i> Yuval Noah Harari</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">2011</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="140"
+        onclick="openModal('Pride and Prejudice','Jane Austen','Romance · Classic','https://covers.openlibrary.org/b/id/8091016-L.jpg','1813',
+         'Elizabeth Bennet must navigate issues of manners, morality, education and marriage in Regency-era England. Austen\'s sharpest and most beloved novel.')">
+        <img src="https://covers.openlibrary.org/b/id/8091016-L.jpg" alt="Pride and Prejudice">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--gold)">Romance · Classic</div>
+          <h3>Pride and Prejudice</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--gold)"></i> Jane Austen</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1813</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="210"
+        onclick="openModal('The Alchemist','Paulo Coelho','Philosophical Fiction','https://covers.openlibrary.org/b/id/8279256-L.jpg','1988',
+         'Santiago, an Andalusian shepherd boy, travels to Egypt following a dream of treasure. Along the way, he learns that great things in life require courage to pursue.')">
+        <img src="https://covers.openlibrary.org/b/id/8279256-L.jpg" alt="The Alchemist">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--gold)">Philosophical Fiction</div>
+          <h3>The Alchemist</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--gold)"></i> Paulo Coelho</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">1988</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="280"
+        onclick="openModal('Atomic Habits','James Clear','Self-Help · Non-Fiction','https://covers.openlibrary.org/b/id/10775341-L.jpg','2018',
+         'An easy and proven way to build good habits and break bad ones. Clear distills the science of habit formation into a practical, engaging framework.')">
+        <img src="https://covers.openlibrary.org/b/id/10775341-L.jpg" alt="Atomic Habits">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--gold)">Self-Help · Non-Fiction</div>
+          <h3>Atomic Habits</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--gold)"></i> James Clear</div>
+          <div class="card-footer">
+            <div class="stars">★★★★★</div><span class="card-year">2018</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-aos="zoom-in" data-aos-delay="350"
+        onclick="openModal('The Great Gatsby','F. Scott Fitzgerald','Literary Fiction','https://covers.openlibrary.org/b/id/7352161-L.jpg','1925',
+         'The mysterious millionaire Jay Gatsby pursues his obsessive dream of reuniting with lost love Daisy Buchanan against the glittering backdrop of the Roaring Twenties.')">
+        <img src="https://covers.openlibrary.org/b/id/7352161-L.jpg" alt="The Great Gatsby">
+        <div class="card-body">
+          <div class="card-genre" style="color:var(--gold)">Literary Fiction</div>
+          <h3>The Great Gatsby</h3>
+          <div class="card-author"><i class="fa-solid fa-feather" style="color:var(--gold)"></i> F. Scott Fitzgerald
+          </div>
+          <div class="card-footer">
+            <div class="stars">★★★★☆</div><span class="card-year">1925</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">BOOKNEST</div>
+    <div class="footer-icons">
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      <a href="#"><i class="fa-solid fa-envelope"></i></a>
+      <a href="#"><i class="fa-solid fa-rss"></i></a>
+    </div>
+    <p>© 2026 BookNest &nbsp;·&nbsp; Every age, every story &nbsp;·&nbsp; Made with <i class="fa-solid fa-heart"
+        style="color:var(--rose)"></i></p>
+  </footer>
+
+  <!-- ══ MODAL ══ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal-wrap">
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal">
+        <img src="" alt="" id="modalImg" class="modal-img">
+        <div class="modal-body">
+          <div class="modal-genre" id="modalGenre"></div>
+          <h2 id="modalTitle"></h2>
+          <div class="modal-author" id="modalAuthor"></div>
+          <div class="modal-desc" id="modalDesc"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 650, once: true, easing: 'ease-out-cubic' });
+
+    // ── FILTER ──
+    function filterBooks(age, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const sections = document.querySelectorAll('[data-age]');
+      if (age === 'all') {
+        sections.forEach(s => { s.classList.add('visible'); s.style.display = 'block'; });
+      } else {
+        sections.forEach(s => {
+          if (s.dataset.age === age) {
+            s.style.display = 'block';
+            setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+          } else {
+            s.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    // Show all on load
+    document.querySelectorAll('[data-age]').forEach(s => s.style.display = 'block');
+
+    // ── EXPLORE BTN ──
+    document.getElementById('exploreBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('kids').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ── MODAL ──
+    const genreColors = {
+      'Picture Book': '#5ab4f5', 'Fantasy': '#9b59d0', 'Children\'s Fiction': '#5ab4f5',
+      'Animal Fiction': '#38c9b0', 'Humour': '#f5934a', 'Mythology': '#f5934a',
+      'Fantasy · Classic': '#f5934a', 'Dystopia': '#9b59d0', 'Romance': '#e96b8a',
+      'Sci-Fi Dystopia': '#9b59d0', 'Sci-Fi · Dystopia': '#9b59d0', 'Fantasy · Heist': '#9b59d0',
+      'Dystopia · Classic': '#e8c96d', 'Non-Fiction · History': '#e8c96d',
+      'Romance · Classic': '#e8c96d', 'Philosophical Fiction': '#e8c96d',
+      'Self-Help · Non-Fiction': '#e8c96d', 'Literary Fiction': '#e8c96d',
+      'Romance · Drama': '#e96b8a', 'Mythology · Adventure': '#f5934a'
+    };
+
+    function openModal(title, author, genre, img, year, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalAuthor').innerHTML = `<i class="fa-solid fa-quill"></i> ${author} &nbsp;·&nbsp; ${year}`;
+      document.getElementById('modalGenre').textContent = genre;
+      document.getElementById('modalGenre').style.color = genreColors[genre] || '#e8c96d';
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalImg').alt = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+
+</html>

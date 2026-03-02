@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeQuest: Raja & Rani</title>
+    <link rel="stylesheet" href="game2.0.css">
+</head>
+<body>
+
+<h1>👑 CodeQuest: Raja & Rani 👑</h1>
+
+<div class="game-container">
+
+    <div class="character raja" id="raja">🤴</div>
+    <div class="character rani">👸</div>
+
+    <div class="enemy" id="enemy">👹</div>
+
+</div>
+
+<div class="hud">
+    <p>Level: <span id="level">1</span></p>
+    <p>XP: <span id="xp">0</span></p>
+    <p>Lives: <span id="lives">3</span></p>
+</div>
+
+<div class="question-box">
+    <h3 id="question"></h3>
+    <input type="text" id="answer">
+    <button onclick="submitAnswer()">Submit</button>
+    <p id="message"></p>
+</div>
+
+<div id="finalScreen" class="hidden">
+    <h2>🎉 Victory! 🎉</h2>
+    <p>Raja reunites with Rani 👶</p>
+</div>
+
+<script src="game2.0.js"></script>
+</body>
+</html>

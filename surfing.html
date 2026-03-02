@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surf Co.</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#041e2b;
+  color:white;
+}
+
+/* NAVIGATION */
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 50px;
+  background:#062f42;
+}
+
+nav h2{
+  color:#00c3ff;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:20px;
+}
+
+/* HERO */
+.hero{
+  height:90vh;
+  background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  flex-direction:column;
+}
+
+.hero h1{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.hero button{
+  padding:12px 25px;
+  border:none;
+  background:#00c3ff;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  background:white;
+}
+
+/* ABOUT */
+.about{
+  padding:60px 40px;
+  text-align:center;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:40px;
+}
+
+.card{
+  background:#062f42;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#062f42;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>SurfCo</h2>
+  <ul>
+    <li>Home</li>
+    <li>Spots</li>
+    <li>Gear</li>
+    <li>Contact</li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Ride The Waves</h1>
+  <button>Explore Now</button>
+</section>
+
+<section class="about">
+  <h2>About Us</h2>
+  <p>We provide the best surf experience with premium gear and expert instructors.</p>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h3>Surf Spot 1</h3>
+    <p>Perfect waves for beginners.</p>
+  </div>
+
+  <div class="card">
+    <h3>Surf Spot 2</h3>
+    <p>High tides for pros.</p>
+  </div>
+
+  <div class="card">
+    <h3>Premium Gear</h3>
+    <p>Best quality surfboards.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 SurfCo | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

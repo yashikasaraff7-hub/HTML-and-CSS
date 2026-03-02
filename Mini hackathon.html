@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mood Mirror</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2,#ff758c);
+    background-size:300% 300%;
+    animation:gradientMove 10s ease infinite;
+    transition:0.6s ease;
+}
+
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Glass Card */
+.container{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px);
+    padding:40px;
+    border-radius:30px;
+    width:420px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* Heading */
+h2{
+    margin-bottom:25px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* Input */
+input{
+    padding:14px;
+    width:100%;
+    border-radius:25px;
+    border:none;
+    outline:none;
+    margin-bottom:15px;
+    font-size:14px;
+    transition:0.3s ease;
+}
+
+input:focus{
+    box-shadow:0 0 18px #ff66c4;
+    transform:scale(1.03);
+}
+
+/* Button */
+button{
+    padding:12px 30px;
+    border-radius:25px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+    transition:0.3s ease;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+/* Output Text */
+.display{
+    margin-top:25px;
+    font-size:22px;
+    font-weight:600;
+    min-height:60px;
+    line-height:1.4;
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Meme Section */
+.memes{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.memes img{
+    width:130px;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.4);
+    transition:0.4s ease;
+}
+
+.memes img:hover{
+    transform:scale(1.1) rotate(3deg);
+}
+
+/* Mood Badge Style */
+.badge{
+    display:inline-block;
+    margin-top:10px;
+    padding:6px 15px;
+    border-radius:20px;
+    font-size:14px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(10px);
+    margin:5px;
+}
+
+/* Animations */
+@keyframes shake {
+    0%{ transform:translateX(0); }
+    25%{ transform:translateX(-8px); }
+    50%{ transform:translateX(8px); }
+    75%{ transform:translateX(-8px); }
+    100%{ transform:translateX(0); }
+}
+
+@keyframes bounce {
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-15px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>✨ Mood Mirror ✨</h2>
+<input type="text" id="textInput" placeholder="Type your feelings...">
+<button onclick="detectMood()">Detect Mood</button>
+
+<div class="display" id="outputText"></div>
+<div class="memes" id="memeContainer"></div>
+</div>
+
+<script>
+function detectMood(){
+
+    let text = document.getElementById("textInput").value;
+    let lowerText = text.toLowerCase();
+    let output = document.getElementById("outputText");
+    let memeContainer = document.getElementById("memeContainer");
+    let body = document.body;
+
+    output.style.animation = "none";
+    void output.offsetWidth;
+
+    output.innerHTML = text + "<br>";
+    memeContainer.innerHTML = "";
+
+    let vibes = [];
+
+    const romantic = ["love","miss","baby","crush"];
+    const sad = ["sad","cry","tired","alone","lonely"];
+    const angry = ["angry","hate","mad","annoyed"];
+    const energetic = ["party","excited","fun","wow","yay"];
+
+    function hasWord(words){
+        return words.some(word => lowerText.includes(word));
+    }
+
+    if(hasWord(romantic)){
+        vibes.push("💖 Romantic");
+        body.style.background = "linear-gradient(135deg,#ff758c,#ff7eb3)";
+        memeContainer.innerHTML += `<img src="https://i.imgflip.com/1bhk.jpg">`;
+    }
+
+    if(hasWord(sad)){
+        vibes.push("🌧 Sad");
+        body.style.background = "linear-gradient(135deg,#2c3e50,#4ca1af)";
+        memeContainer.innerHTML += `<img src="https://i.imgflip.com/26jxvz.jpg">`;
+    }
+
+    if(hasWord(angry) || text === text.toUpperCase()){
+        vibes.push("🔥 Angry");
+        body.style.background = "linear-gradient(135deg,#ff416c,#ff4b2b)";
+        output.style.animation = "shake 0.5s";
+        memeContainer.innerHTML += `<img src="https://i.imgflip.com/30b1gx.jpg">`;
+    }
+
+    if(hasWord(energetic) || text.includes("!")){
+        vibes.push("🎉 Energetic");
+        body.style.background = "linear-gradient(135deg,#f7971e,#ffd200)";
+        output.style.animation = "bounce 1s infinite";
+        memeContainer.innerHTML += `<img src="https://i.imgflip.com/1otk96.jpg">`;
+    }
+
+    if(text.includes("?")){
+        vibes.push("🤔 Curious");
+        memeContainer.innerHTML += `<img src="https://i.imgflip.com/2fm6x.jpg">`;
+    }
+
+    if(vibes.length === 0 && text.length > 0){
+        vibes.push("🌊 Neutral");
+        body.style.background = "linear-gradient(135deg,#43cea2,#185a9d)";
+        memeContainer.innerHTML += `<img src="https://i.imgflip.com/3oevdk.jpg">`;
+    }
+
+    output.innerHTML += "<br><br>";
+    vibes.forEach(v => {
+        output.innerHTML += `<span class="badge">${v}</span>`;
+    });
+}
+</script>
+
+</body>
+</html>
